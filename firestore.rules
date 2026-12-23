@@ -1,0 +1,312 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Global primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidPreferredLanguage(lang) {
+      return lang in [
+        'Auto-Detect', 'English', 'Hindi', 'Hinglish', 'Tamil', 'Telugu',
+        'Bengali', 'Marathi', 'Gujarati', 'Kannada', 'Malayalam', 'Punjabi',
+        'Odia', 'Urdu', 'Sanskrit'
+      ];
+    }
+
+    function isValidDomain(domain) {
+      return domain in ['healthcare', 'interview', 'custom'];
+    }
+
+    function isValidStringArray(arr, maxItems, maxItemLen) {
+      return arr is list
+        && arr.size() <= maxItems
+        && (arr.size() == 0 || (arr[0] is string && arr[0].size() <= maxItemLen));
+    }
+
+    function isValidAccountRole(role) {
+      return role in [
+        'Patient / Health Seeker',
+        'Job Candidate / Student',
+        'Both (Health & Career)',
+        'Clinician / Mentor'
+      ];
+    }
+
+    function isValidAgeGroup(ageGroup) {
+      return ageGroup in ['Prefer not to say', 'Under 18', '18-25', '26-35', '36-50', '51+'];
+    }
+
+    function isValidGender(gender) {
+      return gender in ['Prefer not to say', 'Female', 'Male', 'Non-binary'];
+    }
+
+    function isValidExperienceLevel(level) {
+      return level in ['Not specified', 'Student / Fresher', '0-2 years', '2-5 years', '5-10 years', '10+ years'];
+    }
+
+    function isValidBloodGroup(bg) {
+      return bg in ['Unknown', 'A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'];
+    }
+
+    function isValidThemePreference(theme) {
+      return theme in ['light', 'dark'];
+    }
+
+    function isValidOptionalString(data, key, maxLen) {
+      return !(key in data) || (data[key] is string && data[key].size() <= maxLen);
+    }
+
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll(['uid', 'displayName', 'email', 'preferredLanguage', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly([
+          'uid', 'displayName', 'email', 'preferredLanguage',
+          'phone', 'accountRole', 'organization', 'city', 'ageGroup',
+          'dateOfBirth', 'gender', 'jobTitle', 'experienceLevel',
+          'addressLine', 'state', 'postalCode', 'country',
+          'secondaryLanguage', 'bloodGroup', 'knownAllergies', 'medicalConditions',
+          'emergencyContactName', 'emergencyContactPhone', 'consultationGoals',
+          'marketingOptIn', 'acceptedTerms', 'themePreference',
+          'createdAt', 'updatedAt'
+        ])
+        && data.uid is string && data.uid == userId && data.uid == request.auth.uid && isValidId(data.uid)
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 100
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 200
+        && data.preferredLanguage is string && isValidPreferredLanguage(data.preferredLanguage)
+        && isValidOptionalString(data, 'phone', 30)
+        && (!('accountRole' in data) || (data.accountRole is string && isValidAccountRole(data.accountRole)))
+        && isValidOptionalString(data, 'organization', 120)
+        && isValidOptionalString(data, 'city', 100)
+        && (!('ageGroup' in data) || (data.ageGroup is string && isValidAgeGroup(data.ageGroup)))
+        && isValidOptionalString(data, 'dateOfBirth', 20)
+        && (!('gender' in data) || (data.gender is string && isValidGender(data.gender)))
+        && isValidOptionalString(data, 'jobTitle', 100)
+        && (!('experienceLevel' in data) || (data.experienceLevel is string && isValidExperienceLevel(data.experienceLevel)))
+        && isValidOptionalString(data, 'addressLine', 200)
+        && isValidOptionalString(data, 'state', 80)
+        && isValidOptionalString(data, 'postalCode', 20)
+        && isValidOptionalString(data, 'country', 80)
+        && isValidOptionalString(data, 'secondaryLanguage', 40)
+        && (!('bloodGroup' in data) || (data.bloodGroup is string && isValidBloodGroup(data.bloodGroup)))
+        && isValidOptionalString(data, 'knownAllergies', 240)
+        && isValidOptionalString(data, 'medicalConditions', 300)
+        && isValidOptionalString(data, 'emergencyContactName', 100)
+        && isValidOptionalString(data, 'emergencyContactPhone', 30)
+        && isValidOptionalString(data, 'consultationGoals', 400)
+        && (!('marketingOptIn' in data) || data.marketingOptIn is bool)
+        && (!('acceptedTerms' in data) || data.acceptedTerms is bool)
+        && (!('themePreference' in data) || (data.themePreference is string && isValidThemePreference(data.themePreference)))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidCustomAgent(data, userId, agentId) {
+      return data.keys().hasAll([
+          'id', 'ownerId', 'name', 'title', 'domain', 'specialty', 'description',
+          'voiceName', 'defaultLanguage', 'tone', 'systemInstruction', 'avatarUrl',
+          'isBuiltInOverride', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'ownerId', 'name', 'title', 'domain', 'specialty', 'description',
+          'voiceName', 'defaultLanguage', 'tone', 'systemInstruction', 'avatarUrl',
+          'isBuiltInOverride', 'createdAt', 'updatedAt'
+        ])
+        && data.id is string && data.id == agentId && isValidId(data.id)
+        && data.ownerId is string && data.ownerId == userId && data.ownerId == request.auth.uid
+        && data.name is string && data.name.size() >= 2 && data.name.size() <= 80
+        && data.title is string && data.title.size() >= 2 && data.title.size() <= 100
+        && data.domain is string && isValidDomain(data.domain)
+        && data.specialty is string && data.specialty.size() >= 2 && data.specialty.size() <= 120
+        && data.description is string && data.description.size() >= 2 && data.description.size() <= 500
+        && data.voiceName is string && data.voiceName.size() >= 2 && data.voiceName.size() <= 40
+        && data.defaultLanguage is string && data.defaultLanguage.size() >= 2 && data.defaultLanguage.size() <= 40
+        && data.tone is string && data.tone.size() >= 2 && data.tone.size() <= 60
+        && data.systemInstruction is string && data.systemInstruction.size() >= 10 && data.systemInstruction.size() <= 3000
+        && data.avatarUrl is string && data.avatarUrl.size() <= 300
+        && data.isBuiltInOverride is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidTrainingExample(data, userId, exampleId) {
+      return data.keys().hasAll([
+          'id', 'ownerId', 'agentId', 'domain', 'text', 'intentLabel',
+          'urgencyOrLevel', 'guidance', 'language', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'ownerId', 'agentId', 'domain', 'text', 'intentLabel',
+          'urgencyOrLevel', 'guidance', 'language', 'createdAt'
+        ])
+        && data.id is string && data.id == exampleId && isValidId(data.id)
+        && data.ownerId is string && data.ownerId == userId && data.ownerId == request.auth.uid
+        && data.agentId is string && isValidId(data.agentId)
+        && data.domain is string && isValidDomain(data.domain)
+        && data.text is string && data.text.size() >= 3 && data.text.size() <= 500
+        && data.intentLabel is string && data.intentLabel.size() >= 2 && data.intentLabel.size() <= 80
+        && data.urgencyOrLevel is string && data.urgencyOrLevel.size() >= 2 && data.urgencyOrLevel.size() <= 40
+        && data.guidance is string && data.guidance.size() >= 3 && data.guidance.size() <= 600
+        && data.language is string && data.language.size() >= 2 && data.language.size() <= 40
+        && data.createdAt is timestamp;
+    }
+
+    function isValidConsultation(data, userId, consultationId) {
+      return data.keys().hasAll([
+          'id', 'ownerId', 'agentId', 'agentName', 'agentTitle', 'domain',
+          'language', 'durationSeconds', 'chiefConcern', 'summary',
+          'keyFindings', 'recommendations', 'detectedIntents', 'status', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'ownerId', 'agentId', 'agentName', 'agentTitle', 'domain',
+          'language', 'durationSeconds', 'chiefConcern', 'summary',
+          'keyFindings', 'recommendations', 'detectedIntents', 'status', 'createdAt'
+        ])
+        && data.id is string && data.id == consultationId && isValidId(data.id)
+        && data.ownerId is string && data.ownerId == userId && data.ownerId == request.auth.uid
+        && data.agentId is string && isValidId(data.agentId)
+        && data.agentName is string && data.agentName.size() >= 2 && data.agentName.size() <= 80
+        && data.agentTitle is string && data.agentTitle.size() >= 2 && data.agentTitle.size() <= 100
+        && data.domain is string && isValidDomain(data.domain)
+        && data.language is string && data.language.size() >= 2 && data.language.size() <= 40
+        && data.durationSeconds is int && data.durationSeconds >= 0 && data.durationSeconds <= 86400
+        && data.chiefConcern is string && data.chiefConcern.size() >= 1 && data.chiefConcern.size() <= 300
+        && data.summary is string && data.summary.size() >= 1 && data.summary.size() <= 3000
+        && isValidStringArray(data.keyFindings, 12, 300)
+        && isValidStringArray(data.recommendations, 12, 300)
+        && isValidStringArray(data.detectedIntents, 10, 100)
+        && data.status is string && data.status == 'completed'
+        && data.createdAt is timestamp;
+    }
+
+    function isValidConsultationMessage(data, userId, messageId) {
+      return data.keys().hasAll(['id', 'ownerId', 'role', 'text', 'mlIntent', 'sequence', 'createdAt'])
+        && data.keys().hasOnly(['id', 'ownerId', 'role', 'text', 'mlIntent', 'sequence', 'createdAt'])
+        && data.id is string && data.id == messageId && isValidId(data.id)
+        && data.ownerId is string && data.ownerId == userId && data.ownerId == request.auth.uid
+        && data.role is string && data.role in ['user', 'expert']
+        && data.text is string && data.text.size() >= 1 && data.text.size() <= 4000
+        && data.mlIntent is string && data.mlIntent.size() <= 100
+        && data.sequence is int && data.sequence >= 0 && data.sequence <= 5000
+        && data.createdAt is timestamp;
+    }
+
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+      allow create: if isValidId(userId)
+        && isOwner(userId)
+        && isVerified()
+        && isValidUserProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(userId)
+        && isOwner(userId)
+        && isVerified()
+        && isValidUserProfile(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'displayName', 'preferredLanguage', 'phone', 'accountRole', 'organization', 'city', 'ageGroup',
+          'dateOfBirth', 'gender', 'jobTitle', 'experienceLevel',
+          'addressLine', 'state', 'postalCode', 'country',
+          'secondaryLanguage', 'bloodGroup', 'knownAllergies', 'medicalConditions',
+          'emergencyContactName', 'emergencyContactPhone', 'consultationGoals',
+          'marketingOptIn', 'themePreference', 'updatedAt'
+        ]);
+      allow delete: if false;
+
+      match /agents/{agentId} {
+        allow get: if isValidId(userId) && isValidId(agentId) && isOwner(userId);
+        allow list: if isValidId(userId) && isOwner(userId) && resource.data.ownerId == request.auth.uid;
+        allow create: if isValidId(userId)
+          && isValidId(agentId)
+          && isOwner(userId)
+          && isVerified()
+          && isValidCustomAgent(incoming(), userId, agentId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isValidId(userId)
+          && isValidId(agentId)
+          && isOwner(userId)
+          && isVerified()
+          && isValidCustomAgent(incoming(), userId, agentId)
+          && incoming().id == existing().id
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'name', 'title', 'domain', 'specialty', 'description',
+            'voiceName', 'defaultLanguage', 'tone', 'systemInstruction',
+            'avatarUrl', 'updatedAt'
+          ]);
+        allow delete: if isValidId(userId) && isValidId(agentId) && isOwner(userId) && isVerified();
+      }
+
+      match /trainingExamples/{exampleId} {
+        allow get: if isValidId(userId) && isValidId(exampleId) && isOwner(userId);
+        allow list: if isValidId(userId) && isOwner(userId) && resource.data.ownerId == request.auth.uid;
+        allow create: if isValidId(userId)
+          && isValidId(exampleId)
+          && isOwner(userId)
+          && isVerified()
+          && isValidTrainingExample(incoming(), userId, exampleId)
+          && incoming().createdAt == request.time;
+        allow update: if false;
+        allow delete: if isValidId(userId) && isValidId(exampleId) && isOwner(userId) && isVerified();
+      }
+
+      match /consultations/{consultationId} {
+        allow get: if isValidId(userId) && isValidId(consultationId) && isOwner(userId);
+        allow list: if isValidId(userId) && isOwner(userId) && resource.data.ownerId == request.auth.uid;
+        allow create: if isValidId(userId)
+          && isValidId(consultationId)
+          && isOwner(userId)
+          && isVerified()
+          && isValidConsultation(incoming(), userId, consultationId)
+          && incoming().createdAt == request.time;
+        allow update: if false;
+        allow delete: if isValidId(userId) && isValidId(consultationId) && isOwner(userId) && isVerified();
+
+        match /messages/{messageId} {
+          allow get: if isValidId(userId) && isValidId(consultationId) && isValidId(messageId) && isOwner(userId);
+          allow list: if isValidId(userId) && isValidId(consultationId) && isOwner(userId) && resource.data.ownerId == request.auth.uid;
+          allow create: if isValidId(userId)
+            && isValidId(consultationId)
+            && isValidId(messageId)
+            && isOwner(userId)
+            && isVerified()
+            && isValidConsultationMessage(incoming(), userId, messageId)
+            && incoming().createdAt == request.time
+            && existsAfter(/databases/$(database)/documents/users/$(userId)/consultations/$(consultationId));
+          allow update: if false;
+          allow delete: if isValidId(userId) && isValidId(consultationId) && isValidId(messageId) && isOwner(userId) && isVerified();
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Authenticated user profile and language preferences.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "preferredLanguage": {
+          "type": "string",
+          "enum": ["Auto-Detect", "English", "Hindi", "Hinglish", "Tamil", "Telugu", "Bengali", "Marathi", "Gujarati", "Kannada", "Malayalam", "Punjabi", "Odia", "Urdu", "Sanskrit"]
+        },
+        "phone": { "type": "string", "maxLength": 30 },
+        "accountRole": {
+          "type": "string",
+          "enum": ["Patient / Health Seeker", "Job Candidate / Student", "Both (Health & Career)", "Clinician / Mentor"]
+        },
+        "organization": { "type": "string", "maxLength": 120 },
+        "city": { "type": "string", "maxLength": 100 },
+        "ageGroup": {
+          "type": "string",
+          "enum": ["Prefer not to say", "Under 18", "18-25", "26-35", "36-50", "51+"]
+        },
+        "dateOfBirth": { "type": "string", "maxLength": 20 },
+        "gender": {
+          "type": "string",
+          "enum": ["Prefer not to say", "Female", "Male", "Non-binary"]
+        },
+        "jobTitle": { "type": "string", "maxLength": 100 },
+        "experienceLevel": {
+          "type": "string",
+          "enum": ["Not specified", "Student / Fresher", "0-2 years", "2-5 years", "5-10 years", "10+ years"]
+        },
+        "addressLine": { "type": "string", "maxLength": 200 },
+        "state": { "type": "string", "maxLength": 80 },
+        "postalCode": { "type": "string", "maxLength": 20 },
+        "country": { "type": "string", "maxLength": 80 },
+        "secondaryLanguage": { "type": "string", "maxLength": 40 },
+        "bloodGroup": {
+          "type": "string",
+          "enum": ["Unknown", "A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"]
+        },
+        "knownAllergies": { "type": "string", "maxLength": 240 },
+        "medicalConditions": { "type": "string", "maxLength": 300 },
+        "emergencyContactName": { "type": "string", "maxLength": 100 },
+        "emergencyContactPhone": { "type": "string", "maxLength": 30 },
+        "consultationGoals": { "type": "string", "maxLength": 400 },
+        "marketingOptIn": { "type": "boolean" },
+        "acceptedTerms": { "type": "boolean" },
+        "themePreference": { "type": "string", "enum": ["light", "dark"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "preferredLanguage", "createdAt", "updatedAt"]
+    },
+    "CustomAgent": {
+      "title": "Custom Expert Agent",
+      "description": "User-customized or newly created AI expert configuration.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "domain": { "type": "string", "enum": ["healthcare", "interview", "custom"] },
+        "specialty": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "description": { "type": "string", "minLength": 2, "maxLength": 500 },
+        "voiceName": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "defaultLanguage": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "tone": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "systemInstruction": { "type": "string", "minLength": 10, "maxLength": 3000 },
+        "avatarUrl": { "type": "string", "maxLength": 300 },
+        "isBuiltInOverride": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "name", "title", "domain", "specialty", "description", "voiceName", "defaultLanguage", "tone", "systemInstruction", "avatarUrl", "isBuiltInOverride", "createdAt", "updatedAt"]
+    },
+    "TrainingExample": {
+      "title": "Custom ML Training Example",
+      "description": "User-supplied labeled training sample for retraining the expert intent classifier.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "agentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "domain": { "type": "string", "enum": ["healthcare", "interview", "custom"] },
+        "text": { "type": "string", "minLength": 3, "maxLength": 500 },
+        "intentLabel": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "urgencyOrLevel": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "guidance": { "type": "string", "minLength": 3, "maxLength": 600 },
+        "language": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "agentId", "domain", "text", "intentLabel", "urgencyOrLevel", "guidance", "language", "createdAt"]
+    },
+    "Consultation": {
+      "title": "Consultation Record",
+      "description": "Completed meeting summary, recommendations, and metadata saved to user profile.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "agentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "agentName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "agentTitle": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "domain": { "type": "string", "enum": ["healthcare", "interview", "custom"] },
+        "language": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "durationSeconds": { "type": "integer" },
+        "chiefConcern": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "summary": { "type": "string", "minLength": 1, "maxLength": 3000 },
+        "keyFindings": { "type": "array" },
+        "recommendations": { "type": "array" },
+        "detectedIntents": { "type": "array" },
+        "status": { "type": "string", "enum": ["completed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "agentId", "agentName", "agentTitle", "domain", "language", "durationSeconds", "chiefConcern", "summary", "keyFindings", "recommendations", "detectedIntents", "status", "createdAt"]
+    },
+    "ConsultationMessage": {
+      "title": "Consultation Transcript Message",
+      "description": "Individual turn in a consultation transcript.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "role": { "type": "string", "enum": ["user", "expert"] },
+        "text": { "type": "string", "minLength": 1, "maxLength": 4000 },
+        "mlIntent": { "type": "string", "maxLength": 100 },
+        "sequence": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "role", "text", "mlIntent", "sequence", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User account profile and language preferences."
+    },
+    "/users/{userId}/agents/{agentId}": {
+      "schema": { "$ref": "#/entities/CustomAgent" },
+      "description": "User-customized or user-created AI expert agents."
+    },
+    "/users/{userId}/trainingExamples/{exampleId}": {
+      "schema": { "$ref": "#/entities/TrainingExample" },
+      "description": "User-added labeled ML training samples."
+    },
+    "/users/{userId}/consultations/{consultationId}": {
+      "schema": { "$ref": "#/entities/Consultation" },
+      "description": "Saved consultation summaries and clinical/interview reports."
+    },
+    "/users/{userId}/consultations/{consultationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ConsultationMessage" },
+      "description": "Individual transcript turns belonging to a consultation."
+    }
+  }
+}

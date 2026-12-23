@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1040" width="1600" height="1040">
+  <defs>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F766E"/>
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <filter id="soft-shadow" x="-8%" y="-8%" width="116%" height="116%">
+      <feDropShadow dx="0" dy="6" stdDeviation="12" flood-color="#0F172A" flood-opacity="0.08"/>
+    </filter>
+    <linearGradient id="hub-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F766E"/>
+      <stop offset="100%" stop-color="#115E59"/>
+    </linearGradient>
+    <style>
+      .title { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 30px; font-weight: 700; fill: #0F172A; }
+      .subtitle { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 15px; fill: #475569; }
+      .entity-title { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 18px; font-weight: 700; fill: #0F172A; }
+      .entity-sub { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 13px; fill: #475569; }
+      .entity-tag { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 11px; font-weight: 700; fill: #0F766E; letter-spacing: 0.8px; }
+      .hub-num { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #99F6E4; letter-spacing: 1px; }
+      .hub-title { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 26px; font-weight: 700; fill: #FFFFFF; }
+      .hub-sub { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 13px; fill: #CCFBF1; }
+      .hub-note { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 12px; fill: #E2E8F0; }
+      .flow-in { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 12.5px; font-weight: 600; fill: #0F766E; }
+      .flow-out { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 12.5px; font-weight: 600; fill: #334155; }
+      .legend-text { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 12.5px; fill: #334155; }
+      .footer { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 12px; fill: #64748B; }
+    </style>
+  </defs>
+
+  <!-- Pure crisp report background -->
+  <rect x="0" y="0" width="1600" height="1040" fill="#FFFFFF"/>
+
+  <!-- Subtle outer report frame -->
+  <rect x="28" y="24" width="1544" height="992" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="800" y="76" text-anchor="middle" class="title">Context Diagram (DFD Level-0) — Meet Gram AI</text>
+  <text x="800" y="104" text-anchor="middle" class="subtitle">System boundary, external entities, and primary bidirectional data flows · Multilingual AI Consultation Platform</text>
+  <line x1="200" y1="126" x2="1400" y2="126" stroke="#CBD5E1" stroke-width="1.2"/>
+
+  <!-- ========================================================= -->
+  <!-- DATA FLOW ARROWS (drawn behind label pills & main boxes)  -->
+  <!-- ========================================================= -->
+
+  <!-- 1. END USER (Top-Left) <-> CENTRAL SYSTEM -->
+  <!-- Inbound: User -> System (teal) -->
+  <path d="M 340 278 C 460 278, 520 385, 622 440" fill="none" stroke="#0F766E" stroke-width="2.4" marker-end="url(#arrow-teal)"/>
+  <!-- Outbound: System -> User (slate) -->
+  <path d="M 612 480 C 500 445, 435 335, 340 326" fill="none" stroke="#334155" stroke-width="2.4" marker-end="url(#arrow-slate)"/>
+
+  <!-- 2. EVALUATOR / DEVELOPER (Bottom-Left) <-> CENTRAL SYSTEM -->
+  <!-- Inbound: Evaluator -> System (teal) -->
+  <path d="M 340 738 C 465 738, 525 655, 622 595" fill="none" stroke="#0F766E" stroke-width="2.4" marker-end="url(#arrow-teal)"/>
+  <!-- Outbound: System -> Evaluator (slate) -->
+  <path d="M 612 560 C 500 605, 440 688, 340 692" fill="none" stroke="#334155" stroke-width="2.4" marker-end="url(#arrow-slate)"/>
+
+  <!-- 3. FIREBASE AUTH & FIRESTORE (Top-Right) <-> CENTRAL SYSTEM -->
+  <!-- Outbound: System -> Firebase (teal) -->
+  <path d="M 976 420 C 1070 350, 1140 272, 1260 272" fill="none" stroke="#0F766E" stroke-width="2.4" marker-end="url(#arrow-teal)"/>
+  <!-- Inbound: Firebase -> System (slate) -->
+  <path d="M 1260 320 C 1150 322, 1085 398, 988 456" fill="none" stroke="#334155" stroke-width="2.4" marker-end="url(#arrow-slate)"/>
+
+  <!-- 4. GEMINI AI API (Middle-Right) <-> CENTRAL SYSTEM -->
+  <!-- Outbound: System -> Gemini (teal) -->
+  <path d="M 998 506 L 1258 506" fill="none" stroke="#0F766E" stroke-width="2.4" marker-end="url(#arrow-teal)"/>
+  <!-- Inbound: Gemini -> System (slate) -->
+  <path d="M 1260 554 L 998 554" fill="none" stroke="#334155" stroke-width="2.4" marker-end="url(#arrow-slate)"/>
+
+  <!-- 5. SMTP EMAIL SERVER (Bottom-Right) <-> CENTRAL SYSTEM -->
+  <!-- Outbound: System -> SMTP (teal) -->
+  <path d="M 984 606 C 1085 660, 1150 726, 1260 726" fill="none" stroke="#0F766E" stroke-width="2.4" marker-end="url(#arrow-teal)"/>
+  <!-- Inbound: SMTP -> System (slate) -->
+  <path d="M 1260 772 C 1145 772, 1072 706, 968 640" fill="none" stroke="#334155" stroke-width="2.4" marker-end="url(#arrow-slate)"/>
+
+  <!-- ========================================================= -->
+  <!-- FLOW LABELS (clean white cards for crystal readability)   -->
+  <!-- ========================================================= -->
+
+  <!-- Labels: End User -> System -->
+  <g transform="translate(362, 224)">
+    <rect x="0" y="0" width="265" height="60" rx="8" fill="#FFFFFF" stroke="#99F6E4" stroke-width="1.2"/>
+    <text x="12" y="21" class="flow-in">Login, profile &amp; language choice</text>
+    <text x="12" y="39" class="flow-in">Voice audio, camera frames &amp; text</text>
+    <text x="12" y="54" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:10.5px;fill:#64748B;">Inbound to Meet Gram AI</text>
+  </g>
+  <!-- Labels: System -> End User -->
+  <g transform="translate(340, 396)">
+    <rect x="0" y="0" width="262" height="60" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+    <text x="12" y="21" class="flow-out">AI reply, WAV/live voice &amp; captions</text>
+    <text x="12" y="39" class="flow-out">ML intent, urgency &amp; PDF report</text>
+    <text x="12" y="54" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:10.5px;fill:#64748B;">Outbound to End User</text>
+  </g>
+
+  <!-- Labels: Evaluator -> System -->
+  <g transform="translate(358, 728)">
+    <rect x="0" y="0" width="266" height="60" rx="8" fill="#FFFFFF" stroke="#99F6E4" stroke-width="1.2"/>
+    <text x="12" y="21" class="flow-in">Custom labeled phrases &amp; CSV data</text>
+    <text x="12" y="39" class="flow-in">Retrain trigger &amp; sandbox queries</text>
+    <text x="12" y="54" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:10.5px;fill:#64748B;">Inbound to Meet Gram AI</text>
+  </g>
+  <!-- Labels: System -> Evaluator -->
+  <g transform="translate(332, 578)">
+    <rect x="0" y="0" width="272" height="60" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+    <text x="12" y="21" class="flow-out">10,000-row stats &amp; Val Acc / Macro F1</text>
+    <text x="12" y="39" class="flow-out">Top-3 matches &amp; Python ML source</text>
+    <text x="12" y="54" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:10.5px;fill:#64748B;">Outbound to Evaluator</text>
+  </g>
+
+  <!-- Labels: System -> Firebase -->
+  <g transform="translate(972, 224)">
+    <rect x="0" y="0" width="270" height="60" rx="8" fill="#FFFFFF" stroke="#99F6E4" stroke-width="1.2"/>
+    <text x="12" y="21" class="flow-in">Auth requests &amp; profile writes</text>
+    <text x="12" y="39" class="flow-in">Agents, training data &amp; transcripts</text>
+    <text x="12" y="54" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:10.5px;fill:#64748B;">Outbound to Firebase</text>
+  </g>
+  <!-- Labels: Firebase -> System -->
+  <g transform="translate(996, 358)">
+    <rect x="0" y="0" width="256" height="60" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+    <text x="12" y="21" class="flow-out">Verified ID token &amp; user session</text>
+    <text x="12" y="39" class="flow-out">Stored history &amp; custom agents</text>
+    <text x="12" y="54" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:10.5px;fill:#64748B;">Inbound from Firebase</text>
+  </g>
+
+  <!-- Labels: System -> Gemini -->
+  <g transform="translate(1018, 444)">
+    <rect x="0" y="0" width="222" height="48" rx="8" fill="#FFFFFF" stroke="#99F6E4" stroke-width="1.2"/>
+    <text x="12" y="20" class="flow-in">Prompt + ML guidance + frames</text>
+    <text x="12" y="37" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:10.5px;fill:#64748B;">Outbound to Gemini AI API</text>
+  </g>
+  <!-- Labels: Gemini -> System -->
+  <g transform="translate(1018, 566)">
+    <rect x="0" y="0" width="222" height="48" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+    <text x="12" y="20" class="flow-out">Reply, audio stream &amp; JSON summary</text>
+    <text x="12" y="37" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:10.5px;fill:#64748B;">Inbound from Gemini AI API</text>
+  </g>
+
+  <!-- Labels: System -> SMTP -->
+  <g transform="translate(996, 650)">
+    <rect x="0" y="0" width="248" height="48" rx="8" fill="#FFFFFF" stroke="#99F6E4" stroke-width="1.2"/>
+    <text x="12" y="20" class="flow-in">Login alert email &amp; metadata</text>
+    <text x="12" y="37" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:10.5px;fill:#64748B;">Outbound to SMTP Server</text>
+  </g>
+  <!-- Labels: SMTP -> System -->
+  <g transform="translate(982, 764)">
+    <rect x="0" y="0" width="256" height="48" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+    <text x="12" y="20" class="flow-out">Delivery status &amp; SMTP receipt</text>
+    <text x="12" y="37" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:10.5px;fill:#64748B;">Inbound from SMTP Server</text>
+  </g>
+
+  <!-- ========================================================= -->
+  <!-- CENTRAL PROCESS: 0.0 — MEET GRAM AI                       -->
+  <!-- ========================================================= -->
+  <g filter="url(#soft-shadow)">
+    <circle cx="800" cy="528" r="196" fill="url(#hub-grad)" stroke="#042F2E" stroke-width="3"/>
+    <circle cx="800" cy="528" r="184" fill="none" stroke="#5EEAD4" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="6 5"/>
+  </g>
+
+  <text x="800" y="424" text-anchor="middle" class="hub-num">PROCESS 0.0</text>
+  <text x="800" y="464" text-anchor="middle" class="hub-title">Meet Gram AI</text>
+  <text x="800" y="488" text-anchor="middle" class="hub-sub">Multilingual Consultation System</text>
+
+  <line x1="690" y1="508" x2="910" y2="508" stroke="#5EEAD4" stroke-opacity="0.55" stroke-width="1.2"/>
+
+  <text x="800" y="534" text-anchor="middle" class="hub-note">• React 19 UI + Express + WebSockets</text>
+  <text x="800" y="558" text-anchor="middle" class="hub-note">• Python 3.11 ML Engine (TF-IDF + NB)</text>
+  <text x="800" y="582" text-anchor="middle" class="hub-note">• 5 CSV Datasets · 10,000 Rows · 38 Classes</text>
+  <text x="800" y="606" text-anchor="middle" class="hub-note">• 7 AI Agents · 14 Languages + Auto-Detect</text>
+  <text x="800" y="630" text-anchor="middle" class="hub-note">• PDF Report Generator (Unicode Canvas)</text>
+
+  <!-- ========================================================= -->
+  <!-- EXTERNAL ENTITIES (5 Rectangle Nodes — Standard DFD-0)    -->
+  <!-- ========================================================= -->
+
+  <!-- Entity 1: End User -->
+  <g filter="url(#soft-shadow)">
+    <rect x="74" y="236" width="266" height="122" rx="12" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.2"/>
+    <rect x="74" y="236" width="266" height="8" rx="4" fill="#0F766E"/>
+  </g>
+  <text x="207" y="268" text-anchor="middle" class="entity-tag">EXTERNAL ENTITY E1</text>
+  <text x="207" y="294" text-anchor="middle" class="entity-title">End User</text>
+  <text x="207" y="317" text-anchor="middle" class="entity-sub">Patient · Health Seeker</text>
+  <text x="207" y="336" text-anchor="middle" class="entity-sub">Student · Job Candidate</text>
+
+  <!-- Entity 2: Evaluator / Developer -->
+  <g filter="url(#soft-shadow)">
+    <rect x="74" y="652" width="266" height="122" rx="12" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.2"/>
+    <rect x="74" y="652" width="266" height="8" rx="4" fill="#0F766E"/>
+  </g>
+  <text x="207" y="684" text-anchor="middle" class="entity-tag">EXTERNAL ENTITY E2</text>
+  <text x="207" y="710" text-anchor="middle" class="entity-title">Evaluator / Admin</text>
+  <text x="207" y="733" text-anchor="middle" class="entity-sub">Examiner · Mentor · Developer</text>
+  <text x="207" y="752" text-anchor="middle" class="entity-sub">(ML Training Lab Controls)</text>
+
+  <!-- Entity 3: Firebase Auth & Firestore -->
+  <g filter="url(#soft-shadow)">
+    <rect x="1260" y="236" width="266" height="122" rx="12" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.2"/>
+    <rect x="1260" y="236" width="266" height="8" rx="4" fill="#334155"/>
+  </g>
+  <text x="1393" y="268" text-anchor="middle" class="entity-tag" style="fill:#334155;">EXTERNAL ENTITY E3</text>
+  <text x="1393" y="294" text-anchor="middle" class="entity-title">Firebase Services</text>
+  <text x="1393" y="317" text-anchor="middle" class="entity-sub">Firebase Authentication</text>
+  <text x="1393" y="336" text-anchor="middle" class="entity-sub">Cloud Firestore Database</text>
+
+  <!-- Entity 4: Gemini AI API -->
+  <g filter="url(#soft-shadow)">
+    <rect x="1260" y="468" width="266" height="122" rx="12" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.2"/>
+    <rect x="1260" y="468" width="266" height="8" rx="4" fill="#334155"/>
+  </g>
+  <text x="1393" y="500" text-anchor="middle" class="entity-tag" style="fill:#334155;">EXTERNAL ENTITY E4</text>
+  <text x="1393" y="526" text-anchor="middle" class="entity-title">Gemini AI API</text>
+  <text x="1393" y="549" text-anchor="middle" class="entity-sub">Live Voice, Vision &amp; Text</text>
+  <text x="1393" y="568" text-anchor="middle" class="entity-sub">TTS Speech &amp; JSON Summary</text>
+
+  <!-- Entity 5: SMTP Email Server -->
+  <g filter="url(#soft-shadow)">
+    <rect x="1260" y="688" width="266" height="122" rx="12" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.2"/>
+    <rect x="1260" y="688" width="266" height="8" rx="4" fill="#334155"/>
+  </g>
+  <text x="1393" y="720" text-anchor="middle" class="entity-tag" style="fill:#334155;">EXTERNAL ENTITY E5</text>
+  <text x="1393" y="746" text-anchor="middle" class="entity-title">SMTP Email Server</text>
+  <text x="1393" y="769" text-anchor="middle" class="entity-sub">Nodemailer Integration</text>
+  <text x="1393" y="788" text-anchor="middle" class="entity-sub">Login Security Alerts</text>
+
+  <!-- ========================================================= -->
+  <!-- LEGEND BAR                                                -->
+  <!-- ========================================================= -->
+  <g transform="translate(180, 886)">
+    <rect x="0" y="0" width="1240" height="58" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+
+    <!-- Process symbol -->
+    <circle cx="38" cy="29" r="14" fill="#0F766E"/>
+    <text x="62" y="34" class="legend-text">System Process (0.0)</text>
+
+    <!-- External entity symbol -->
+    <rect x="242" y="16" width="32" height="26" rx="4" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+    <text x="284" y="34" class="legend-text">External Entity (E1–E5)</text>
+
+    <!-- Teal flow -->
+    <line x1="484" y1="29" x2="544" y2="29" stroke="#0F766E" stroke-width="2.5" marker-end="url(#arrow-teal)"/>
+    <text x="556" y="34" class="legend-text">Request / Input Data Flow</text>
+
+    <!-- Slate flow -->
+    <line x1="784" y1="29" x2="844" y2="29" stroke="#334155" stroke-width="2.5" marker-end="url(#arrow-slate)"/>
+    <text x="856" y="34" class="legend-text">Response / Output Data Flow</text>
+
+    <!-- Scope note -->
+    <text x="1216" y="34" text-anchor="end" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:11.5px;fill:#64748B;">Yourdon–DeMarco Notation</text>
+  </g>
+
+  <!-- Footer -->
+  <text x="800" y="982" text-anchor="middle" class="footer">Meet Gram AI · Figure 1: Context Diagram (DFD Level-0) · College Project Report &amp; SRS Documentation</text>
+</svg>
