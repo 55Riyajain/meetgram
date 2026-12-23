@@ -1,95 +1,40 @@
-Meet Gram AI
+# Meet Gram AI
 
-A Scalable Intelligent Agent-Based SaaS Framework for Real-Time Meeting Intelligence with Multi-Tenant ML Inference
+### A Scalable Intelligent Agent-Based SaaS Framework for Real-Time Meeting Intelligence with Multi-Tenant ML Inference
 
-"Project" (https://img.shields.io/badge/Project-Meet%20Gram%20AI-blue)
-"AI" (https://img.shields.io/badge/AI-Machine%20Learning-purple)
-"Platform" (https://img.shields.io/badge/Platform-SaaS-green)
-"Status" (https://img.shields.io/badge/Status-Under%20Development-orange)
+---
 
-📌 Overview
+## 📌 Project Overview
 
-Meet Gram AI is an intelligent, AI-powered meeting intelligence platform designed to simplify real-time interactions, automate meeting analysis, and provide meaningful insights through specialized AI agents and machine learning models.
+Meet Gram AI is an AI-powered meeting intelligence platform designed to make meetings smarter, more productive, and efficient using Artificial Intelligence, Machine Learning, and specialized AI agents.
 
-The platform uses an agent-based architecture to process user queries, classify intent, manage conversations, generate summaries, and provide intelligent responses.
+The platform focuses on real-time consultation, intelligent query classification, automated meeting summaries, and machine learning-based insights.
 
-It aims to provide a scalable, multi-tenant SaaS framework where multiple users can access intelligent meeting services securely and efficiently.
+## 🎯 Objectives
 
-🎯 Objectives
-
-- Develop an intelligent AI-based meeting assistance platform.
+- Develop an intelligent AI-powered meeting platform.
 - Implement multiple specialized AI agents.
-- Perform real-time query and intent classification using ML.
+- Perform real-time intent classification using Machine Learning.
 - Generate automated meeting summaries and PDF reports.
 - Maintain consultation history and conversation records.
 - Support ML model training, testing, and retraining.
-- Design a scalable multi-tenant SaaS architecture.
+- Build a scalable multi-tenant SaaS architecture.
 
-✨ Key Features
+## ✨ Key Features
 
-1. User Authentication
+- **User Authentication:** Secure registration, login, and profile management.
+- **AI Agent Management:** Multiple specialized AI agents.
+- **Real-Time Consultation:** Interactive AI-powered communication.
+- **Intent Classification:** ML-based user query classification.
+- **Meeting Intelligence:** Automated meeting summaries and insights.
+- **PDF Report Generation:** Export meeting reports.
+- **Consultation History:** Store and retrieve previous conversations.
+- **ML Training Lab:** Dataset management, model testing, and retraining.
+- **Multi-Tenant Architecture:** Designed for multiple users and organizations.
 
-- User registration and login.
-- Profile management.
-- User preferences and settings.
+## 🧠 Machine Learning Module
 
-2. AI Agent Management
-
-- Multiple specialized AI agents.
-- Agent selection and configuration.
-- Intelligent response generation.
-
-3. Real-Time Consultation
-
-- Text-based interaction.
-- Voice-based interaction.
-- Context-aware AI responses.
-- Conversation history.
-
-4. Machine Learning Intent Classification
-
-- Automatic intent detection.
-- Query classification.
-- Prediction confidence.
-- ML-based response routing.
-
-5. Meeting Intelligence
-
-- Automated meeting summaries.
-- Conversation analysis.
-- Important information extraction.
-- Report generation.
-
-6. ML Training Lab
-
-- Dataset management.
-- Model testing and evaluation.
-- Training example management.
-- Model retraining.
-
-7. Report Generation
-
-- Automated summary generation.
-- PDF report export.
-- Consultation history management.
-
-🏗️ System Architecture
-
-The platform follows an agent-based architecture with integrated machine learning components.
-
-Main workflow:
-
-1. User Authentication
-2. Intent Classification
-3. AI Agent Selection
-4. Real-Time Consultation
-5. Meeting Summary Generation
-6. PDF Report Generation
-7. ML Model Training and Improvement
-
-🧠 Machine Learning Module
-
-The ML module is responsible for understanding user queries and identifying their intent.
+The Machine Learning module helps the system understand user queries and identify their intent.
 
 Main components:
 
@@ -100,38 +45,34 @@ Main components:
 - Model evaluation
 - Model retraining
 
-The ML module is designed to improve the accuracy and efficiency of intelligent query processing.
+## 🛠️ Technology Stack
 
-🛠️ Technology Stack
+| Component | Technology |
+|---|---|
+| Programming Language | Python |
+| Machine Learning | Scikit-learn / TensorFlow |
+| Data Processing | Pandas, NumPy |
+| AI Integration | LLM APIs |
+| Version Control | Git & GitHub |
 
-The final technology stack will be updated according to the implemented modules.
+## 🏗️ System Workflow
 
-Component| Technology
-Programming Language| Python
-Machine Learning| Scikit-learn / TensorFlow
-AI Integration| LLM / AI APIs
-Frontend| [Add framework]
-Backend| [Add framework]
-Database| [Add database]
-Data Processing| Pandas, NumPy
-Report Generation| PDF Generation Library
-Version Control| Git & GitHub
+1. User Registration and Authentication
+2. Query Processing
+3. Intent Classification using ML
+4. AI Agent Selection
+5. Real-Time Consultation
+6. Meeting Summary Generation
+7. PDF Report Generation
+8. ML Model Training and Improvement
 
-📂 Project Structure
+## 📂 Project Structure
 
+```text
 Meet-Gram-AI/
 │
 ├── frontend/
-│   ├── components/
-│   ├── pages/
-│   └── assets/
-│
 ├── backend/
-│   ├── api/
-│   ├── authentication/
-│   ├── agents/
-│   └── consultation/
-│
 ├── ml/
 │   ├── datasets/
 │   ├── preprocessing/
@@ -139,105 +80,69 @@ Meet-Gram-AI/
 │   ├── training/
 │   └── evaluation/
 │
-├── reports/
-│
 ├── database/
-│
+├── reports/
 ├── documentation/
-│   ├── DFD.png
-│   └── ERD.png
-│
 ├── requirements.txt
-├── .env.example
 └── README.md
+```
 
-⚙️ Installation and Setup
+## ⚙️ Installation and Setup
 
-Prerequisites
+### 1. Clone the Repository
 
-- Python 3.10 or later
-- Git
-- Code editor (VS Code recommended)
-- Required database
-- API credentials, if applicable
+```bash
+git clone YOUR_REPOSITORY_URL
+```
 
-Step 1: Clone the Repository
+### 2. Navigate to the Project
 
-git clone <YOUR_GITHUB_REPOSITORY_URL>
-
-Step 2: Navigate to the Project
-
+```bash
 cd Meet-Gram-AI
+```
 
-Step 3: Create a Virtual Environment
+### 3. Create a Virtual Environment
 
+```bash
 python -m venv venv
+```
 
-Activate it:
+### 4. Install Dependencies
 
-Windows:
-
-venv\Scripts\activate
-
-Linux / macOS:
-
-source venv/bin/activate
-
-Step 4: Install Dependencies
-
+```bash
 pip install -r requirements.txt
+```
 
-Step 5: Configure Environment Variables
+## 🚀 Future Scope
 
-Create a ".env" file using ".env.example" and add the required configuration and API credentials.
+- Advanced AI Agent Collaboration
+- Speech-to-Text Integration
+- Multilingual Meeting Support
+- Advanced Meeting Analytics
+- Cloud Deployment
+- Scalable ML Inference
+- Integration with Online Meeting Platforms
 
-Never upload secret keys or passwords to GitHub.
+## 📊 Project Status
 
-Step 6: Run the Application
+**Currently Under Development**
 
-Add the appropriate frontend and backend startup commands once the application framework is finalized.
+The project is being developed in phases, including system architecture, frontend and backend development, machine learning integration, AI agent implementation, and testing.
 
-🔐 Security and Multi-Tenancy
+## 👩‍💻 Contributors
 
-The system is designed with the following considerations:
+**Project Name:** Meet Gram AI
 
-- User authentication and authorization.
-- Tenant-level data separation.
-- Secure API communication.
-- Environment-based secret management.
-- Controlled access to consultation records.
+**Development Team:** Riya Jain
 
-🚀 Future Scope
+**Institution:** Teerthankar Mahaveer University
 
-- Advanced multi-agent collaboration.
-- Real-time speech-to-text processing.
-- Speaker identification.
-- Multilingual meeting intelligence.
-- Advanced meeting analytics.
-- Improved ML model accuracy.
-- Cloud deployment and horizontal scalability.
-- Integration with popular meeting platforms.
+## 📄 License
 
-📊 Project Status
-
-Current Status: Under Development
-
-The project is being developed in phases, including system architecture, frontend and backend development, machine learning integration, agent orchestration, and testing.
-
-👩‍💻 Contributors
-
-Project: Meet Gram AI
-
-Development Team: Riya Jain
-
-Institution: Teerthankar Mahaveer University
-
-📄 License
-
-This project is currently under development. License details will be added after finalization.
+License details will be added after project completion.
 
 ---
 
-⭐ If you find this project interesting, consider starring the repository!
+⭐ If you find this project interesting, consider giving it a star!
 
-Meet Gram AI — Making Meetings Smarter with Artificial Intelligence.
+**Meet Gram AI — Making Meetings Smarter with Artificial Intelligence.**
